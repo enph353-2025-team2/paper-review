@@ -1,28 +1,5 @@
 #import "@preview/typslides:1.3.0": *
-
-#let bra(content) = $lr(chevron.l #content|)$
-/// Dirac ket: ket(v)
-#let ket(content) = $lr(|#content chevron.r)$
-
-/// Dirac braket. Examples:
-/// - braket(a)
-/// - braket(u, v)
-/// - braket(u, A, v)
-#let braket(..args) = {
-  let bra = args.pos().at(0, default: none)
-  let ket = args.pos().at(-1, default: bra)
-
-  if args.pos().len() <= 2 {
-    $ lr(chevron.l bra#h(0pt)mid(|)#h(0pt)ket chevron.r) $
-  } else {
-    let middle = args.pos().at(1)
-    $ lr(chevron.l bra#h(0pt)mid(|)#h(0pt)middle#h(0pt)mid(|)#h(0pt)ket chevron.r) $
-  }
-}
-
-// #set framed(
-//   size: 11pt
-// )
+#import "@preview/physica:0.9.7": bra, ket, braket
 
 // Project configuration
 #show: typslides.with(
@@ -34,7 +11,6 @@
   show-progress: true,
 )
 
-// The front slide is the first slide of your presentation
 #front-slide(
   title: "Quantum Embeddings for Machine Learning",
   subtitle: [Team 2, ENPH 353],
@@ -50,7 +26,6 @@
   - There are competing metrics to semantic embeddings
 ]
 
-// Title slides create new sections
 #title-slide[
   Background
 ]
